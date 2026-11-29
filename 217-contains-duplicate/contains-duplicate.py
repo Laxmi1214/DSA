@@ -1,13 +1,10 @@
 class Solution:
     def containsDuplicate(self, nums: list[int]) -> bool:
         
-        hashmap = {}
-        contain = False
-        for num in nums:
+        sett = set(nums)
 
-            if num in hashmap:
-                return True
-        
-            hashmap[num] = 1
-        
-        return False
+        if len(sett) != len(nums):
+            return True
+        else:
+            return False
+
