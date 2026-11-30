@@ -1,7 +1,13 @@
 class Solution:
     def isPalindrome(self, s: str) -> bool:
-        strr = ""
-        for i in s:
-            if i.isalnum():
-                strr += i.lower()
-        return strr == strr[::-1]
+        
+        s = s.lower()
+        word = ""
+        for ch in s:
+            if ch in "abcdefghijklmnopqrstuvwxyz0123456789":
+                word += "".join(ch)
+        
+        return word == word[::-1]
+            
+
+                
