@@ -1,15 +1,21 @@
 class Solution:
-    def twoSum(self, numbers: List[int], target: int) -> List[int]:
-        p = 0
-        q = len(numbers) - 1
-
-        while (p < q):
-            sum = numbers[p] + numbers[q]
-            if (sum > target):
-                q -= 1
-            elif (sum < target):
-                p += 1
-            else :
-                return [p + 1, q + 1]
-
+    def twoSum(self, numbers: list[int], target: int) -> list[int]:
         
+        left = 0
+        right = len(numbers) - 1
+        total = 0
+
+        while(left < right):
+            total = numbers[left] + numbers[right]
+
+            if total == target:
+                if 0 <= left <= right <= len(numbers) - 1:
+                    return [left + 1, right + 1]
+            elif total > target:
+                right -= 1
+            else:
+                left += 1
+        return []
+
+
+
