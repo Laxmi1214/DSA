@@ -1,14 +1,11 @@
 class Solution:
     def twoSum(self, nums: list[int], target: int) -> list[int]:
-        
+
         hashmap = {}
 
-        for i, num in enumerate(nums):
-
-            seen = target - num
-
+        for i in range(len(nums)):
+            seen = target - nums[i]
             if seen in hashmap:
                 return hashmap[seen], i
-
-            hashmap[num] = i
+            hashmap[nums[i]] = i
         return []
